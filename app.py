@@ -19,7 +19,7 @@ st.sidebar.title("Navigation")
 
 page = st.sidebar.radio(
     "Choose a page",
-    ["Dashboard", "Add Player", "Player Database"]
+    ["Dashboard", "Add Player", "Player Database", "AI Scouting"]
 )
 
 # DASHBOARD
@@ -175,3 +175,107 @@ elif page == "Player Database":
     else:
         st.info("No players registered yet.")
 
+
+elif page == "AI Scouting":
+
+    st.title("🤖 AI Player Scouting")
+    st.subheader("Player Performance Evaluation")
+
+    if st.session_state.players:
+
+        player_names = [
+            p["Name"] for p in st.session_state.players
+        ]
+
+        selected_player = st.selectbox(
+            "Select Player",
+            player_names
+        )
+
+        player = next(
+            p for p in st.session_state.players
+            if p["Name"] == selected_player
+        )
+
+        st.divider()
+
+        st.header(f"⚽ {player['Name']}")
+
+        col1, col2, col3 = st.columns(3)
+
+        col1.metric("Age", player["Age"])
+        col2.metric("Club", player["Club"])
+        col3.metric("Position", player["Position"])
+
+        st.divider()
+
+        st.header("📊 Technical Evaluation")
+
+        technical = st.slider(
+            "Technical Skills", 0, 100, 75
+        )
+
+        passing = st.slider(
+            "Passing & Vision", 0, 100, 75
+        )
+
+        physical = st.slider(
+            "Physical Performance", 0, 100, 75
+        )
+
+        tactical = st.slider(
+            "Tactical Intelligence", 0, 100, 75
+        )
+
+        defending = st.slider(
+            "Defensive Contribution", 0, 100, 75
+        )
+
+        shooting = st.slider(
+            "Shooting & Finishing", 0, 100, 75
+        )
+
+        overall = round(
+            (technical + passing + physical
+             + tactical + defending + shooting) / 6
+        )
+
+        st.divider()
+
+        st.header("🏆 Scouting Results")
+
+        st.metric(
+            "Overall Rating",
+            f"{overall}/100"
+        )
+
+        st.progress(overall / 100)
+
+        if overall >= 85:
+            st.success("Excellent Player - High Performance")
+        elif overall >= 70:
+            st.info("Good Player - Promising Performance")
+        elif overall >= 50:
+            st.warning("Average Player - Needs Improvement")
+        else:
+            st.error("Player Needs Significant Improvement")
+
+        st.divider()
+
+        st.header("📝 Scouting Report")
+
+        st.write(f"Player: {player['Name']}")
+        st.write(f"Technical Skills: {technical}/100")
+        st.write(f"Passing & Vision: {passing}/100")
+        st.write(f"Physical Performance: {physical}/100")
+        st.write(f"Tactical Intelligence: {tactical}/100")
+        st.write(f"Defending: {defending}/100")
+        st.write(f"Shooting: {shooting}/100")
+        st.write(f"Overall Rating: {overall}/100")
+
+        st.caption(
+            "Ratings are scout assessments, not verified match statistics."
+        )
+
+        else:
+            st.warning("Please add players to the database first.")
