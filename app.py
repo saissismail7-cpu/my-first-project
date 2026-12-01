@@ -277,5 +277,5 @@ elif page == "AI Scouting":
             "Ratings are scout assessments, not verified match statistics."
         )
 
-        else:
-            st.warning("Please add players to the database first.")
+    else:
+        st.warning("Please add players to the database first.")
